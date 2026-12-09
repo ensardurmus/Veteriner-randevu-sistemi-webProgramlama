@@ -21,7 +21,9 @@ namespace g231210064_veteriner.Models
         
         public Klinik? Klinik { get; set; } //kod yazarken veteriner.Klinik.ad diye direkt erişebilirim bu şekilde 
         // ? boş olabilir demek
+        //kısaca navigation property anlamına geliyor bununla beraber gezebiliyorum veritabanında 
 
         public ICollection<VeterinerHizmet> VeterinerHizmetleri { get; set; } = new List<VeterinerHizmet>();
+        //birden çok a ilişki için yazıldı 
     }
 }
