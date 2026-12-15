@@ -2,7 +2,7 @@
 
 namespace g231210064_veteriner.ViewModels
 {
-    public class LoginViewModel
+    public class LoginViewModel //viewmodel yazmamızın sebebi veteriner gibi classlarda kullanıcya özel propertyleri kimseye göstermek istemiyoruz
     {
         [Required(ErrorMessage = "E-posta zorunludur.")]
         [EmailAddress(ErrorMessage = "Geçerli bir e-posta giriniz.")]

@@ -29,8 +29,8 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => //kullanÄ
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.LoginPath = "/Account/Login";
-    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.LoginPath = "/Account/Giris";
+    options.AccessDeniedPath = "/Account/ErisimReddi";
 });
 
 var app = builder.Build();
