@@ -1,38 +1,27 @@
 @model g231210064_veteriner.Models.Hizmet
 
 @{
-    ViewData["Title"] = "Detaylar";
+    ViewData["Title"] = "Hizmet Detayı";
 }
 
-<h1>Detaylar</h1>
+<h1>Hizmet Detayı</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.KlinikAdi</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.HizmetAdi)</dt>
+    <dd class="col-sm-9">@Model.HizmetAdi</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SureDakika)</dt>
+    <dd class="col-sm-9">@Model.SureDakika dakika</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Ucret)</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("N2") ₺</dd>
+</dl>
 
 <div>
-    <h4>Hizmet</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.HizmetAdi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.HizmetAdi)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SureDakika)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SureDakika)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Ucret)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Ucret)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="" asp-route-id="@Model?.HizmetId">Düzenle</a> |
-    <a asp-action="Index">Listeye Dön</a>
+    <a asp-action="Duzenle" asp-route-id="@Model.HizmetId" class="btn btn-warning">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
 </div>

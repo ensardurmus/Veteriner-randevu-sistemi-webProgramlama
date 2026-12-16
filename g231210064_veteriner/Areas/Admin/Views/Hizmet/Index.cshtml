@@ -6,42 +6,43 @@
 
 <h1>Hizmetler</h1>
 
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
 <p>
-    <a asp-action="YeniHizmet">Hizmet Ekle</a>
+    <a asp-action="YeniHizmet" class="btn btn-success">Yeni Hizmet Ekle</a>
 </p>
-<table class="table">
+
+<table class="table table-striped">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.HizmetAdi)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SureDakika)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Ucret)
-            </th>
+            <th>@Html.DisplayNameFor(model => model.KlinikId)</th>
+            <th>@Html.DisplayNameFor(model => model.HizmetAdi)</th>
+            <th>@Html.DisplayNameFor(model => model.SureDakika)</th>
+            <th>@Html.DisplayNameFor(model => model.Ucret)</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.HizmetAdi)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.SureDakika)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Ucret)
-            </td>
-            <td>
-                <a asp-action="Duzenle" asp-route-id="@item.HizmetId">Düzenle</a> |
-                <a asp-action="Detaylar" asp-route-id="@item.HizmetId">Detaylar</a> |
-                <a asp-action="Sil" asp-route-id="@item.HizmetId">Sil</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Klinik?.KlinikAdi</td>
+                <td>@item.HizmetAdi</td>
+                <td>@item.SureDakika</td>
+                <td>@item.Ucret.ToString("N2") ₺</td>
+                <td>
+                    <a asp-action="Duzenle" asp-route-id="@item.HizmetId" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Detay" asp-route-id="@item.HizmetId" class="btn btn-sm btn-info">Detay</a>
+                    <a asp-action="Sil" asp-route-id="@item.HizmetId" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
