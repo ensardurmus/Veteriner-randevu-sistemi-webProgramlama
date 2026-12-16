@@ -1,0 +1,30 @@
+@model g231210064_veteriner.Models.Klinik
+
+@{
+    ViewData["Title"] = "Klinik Detayı";
+}
+
+<h1>Klinik Detayı</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.KlinikAdi)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.KlinikAdi)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Telefon)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Telefon)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Adres)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Adres)</dd>
+    
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AcilisSaati)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.AcilisSaati)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.KapanisSaati)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.KapanisSaati)</dd>
+</dl>
+
+<div>
+    <a asp-action="Duzenle" asp-route-id="@Model.KlinikId" class="btn btn-warning">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+</div>

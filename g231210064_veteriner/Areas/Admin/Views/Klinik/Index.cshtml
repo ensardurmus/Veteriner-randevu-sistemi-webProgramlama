@@ -1,0 +1,50 @@
+@model IEnumerable<g231210064_veteriner.Models.Klinik>
+
+@{
+    ViewData["Title"] = "Klinikler";
+}
+
+<h1>Klinikler</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p>
+    <a asp-action="YeniKlinik" class="btn btn-success">Yeni Klinik Ekle</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.KlinikAdi)</th>
+            <th>@Html.DisplayNameFor(model => model.Telefon)</th>
+            <th>@Html.DisplayNameFor(model => model.Adres)</th>
+            <th>@Html.DisplayNameFor(model => model.AcilisSaati)</th>
+            <th>@Html.DisplayNameFor(model => model.KapanisSaati)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.KlinikAdi)</td>
+                <td>@Html.DisplayFor(modelItem => item.Telefon)</td>
+                <td>@Html.DisplayFor(modelItem => item.Adres)</td>
+                <td>@Html.DisplayFor(modelItem => item.AcilisSaati)</td>
+                <td>@Html.DisplayFor(modelItem => item.KapanisSaati)</td>
+                <td>
+                    <a asp-action="Duzenle" asp-route-id="@item.KlinikId" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Detay" asp-route-id="@item.KlinikId" class="btn btn-sm btn-info">Detay</a>
+                    <a asp-action="Sil" asp-route-id="@item.KlinikId" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

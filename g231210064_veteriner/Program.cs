@@ -35,6 +35,15 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 
+//virgülü de kabul etsin diye ekledik program.cs te 
+var kultur = new System.Globalization.CultureInfo("tr-TR");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture(kultur),
+    SupportedCultures = new[] { kultur },
+    SupportedUICultures = new[] { kultur }
+});
+
 //SeedData classı çalışsın diye ekledik
 using (var scope = app.Services.CreateScope())
 {//DbContext ve Managerlar kapsamlı(scoped) servisler uygulama başlarken bir istek olmadığı için geçici kapsam açarız 
@@ -57,6 +66,13 @@ app.UseAuthentication();//önce kimlik doğrulama yapacağız ardından giriş i
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+//Admin mvcareası ekledik onun için bu kısım 
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+// area:exists kısmı sadece gerçekten var olan areaların adlarını eşleştirri yoksa normal route a düşer defaulttan önce yazılmalı bu admin için önce genel 
+//olursa olmaz sıra önemli 
 
 app.MapControllerRoute(
     name: "default",

@@ -29,6 +29,10 @@ namespace g231210064_veteriner.Models
         [Display(Name = "Kapanış Saati")]
         public TimeOnly KapanisSaati { get; set; }
 
+        [Required(ErrorMessage = "Adres alanını boş bırakamazsınız.")]
+        [StringLength(275)]
+        public string Adres { get; set; } = string.Empty;
+
         public ICollection<Hizmet> Hizmetler { get; set; } = new List<Hizmet>();
         public ICollection<Veteriner> Veterinerler { get; set; } = new List<Veteriner>();
 

@@ -308,15 +308,15 @@ namespace g231210064_veteriner.Migrations
                         .HasMaxLength(120)
                         .HasColumnType("character varying(120)");
 
-                    b.Property<int?>("KlinikId")
+                    b.Property<int>("KlinikId")
                         .HasColumnType("integer");
 
                     b.Property<int>("SureDakika")
                         .HasColumnType("integer");
 
-                    b.Property<float>("Ucret")
+                    b.Property<decimal>("Ucret")
                         .HasPrecision(10, 2)
-                        .HasColumnType("real");
+                        .HasColumnType("numeric(10,2)");
 
                     b.HasKey("HizmetId");
 
@@ -335,6 +335,11 @@ namespace g231210064_veteriner.Migrations
 
                     b.Property<TimeOnly>("AcilisSaati")
                         .HasColumnType("time without time zone");
+
+                    b.Property<string>("Adres")
+                        .IsRequired()
+                        .HasMaxLength(275)
+                        .HasColumnType("character varying(275)");
 
                     b.Property<TimeOnly>("KapanisSaati")
                         .HasColumnType("time without time zone");
@@ -539,9 +544,13 @@ namespace g231210064_veteriner.Migrations
 
             modelBuilder.Entity("g231210064_veteriner.Models.Hizmet", b =>
                 {
-                    b.HasOne("g231210064_veteriner.Models.Klinik", null)
+                    b.HasOne("g231210064_veteriner.Models.Klinik", "Klinik")
                         .WithMany("Hizmetler")
-                        .HasForeignKey("KlinikId");
+                        .HasForeignKey("KlinikId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Klinik");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.Randevu", b =>
@@ -585,7 +594,7 @@ namespace g231210064_veteriner.Migrations
             modelBuilder.Entity("g231210064_veteriner.Models.VeterinerHizmet", b =>
                 {
                     b.HasOne("g231210064_veteriner.Models.Hizmet", "Hizmet")
-                        .WithMany()
+                        .WithMany("VeterinerHizmetleri")
                         .HasForeignKey("HizmetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -604,6 +613,11 @@ namespace g231210064_veteriner.Migrations
             modelBuilder.Entity("g231210064_veteriner.Models.EvcilHayvan", b =>
                 {
                     b.Navigation("AsiKayitlari");
+                });
+
+            modelBuilder.Entity("g231210064_veteriner.Models.Hizmet", b =>
+                {
+                    b.Navigation("VeterinerHizmetleri");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.Klinik", b =>

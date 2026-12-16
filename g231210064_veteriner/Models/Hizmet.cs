@@ -16,8 +16,17 @@ namespace g231210064_veteriner.Models
         [Range(2,400, ErrorMessage = "En az 2 en çok 400 dakika girilebilir.")]
         public int SureDakika { get; set; }
 
-        public float Ucret {  get; set; }
+        [Required(ErrorMessage = "Ücret zorunludur.")]
+        [Range(0, 100000, ErrorMessage = "Ücret 0 ile 100.000 arasında olmalıdır.")]
+        [Display(Name = "Ücret (TL)")]
+        public decimal Ucret {  get; set; }
 
+        [Range(1, int.MaxValue, ErrorMessage = "Lütfen bir klinik seçiniz.")]
+        [Display(Name = "Klinik")]
+        public int KlinikId { get; set; }
+        public Klinik? Klinik { get; set; }
+
+        public ICollection<VeterinerHizmet> VeterinerHizmetleri { get; set; } = new List<VeterinerHizmet>();
 
     }
 }
