@@ -1,0 +1,55 @@
+﻿@model g231210064_veteriner.Models.EvcilHayvan
+@{
+    ViewData["Title"] = "Yeni Hayvan";
+}
+
+<h1>Yeni Hayvan</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="YeniHayvan" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="HayvanAdi" class="form-label"></label>
+                <input asp-for="HayvanAdi" class="form-control" />
+                <span asp-validation-for="HayvanAdi" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col mb-3">
+                    <label asp-for="HayvanTuru" class="form-label"></label>
+                    <input asp-for="HayvanTuru" class="form-control" placeholder="Kedi, Köpek..." />
+                    <span asp-validation-for="HayvanTuru" class="text-danger"></span>
+                </div>
+                <div class="col mb-3">
+                    <label asp-for="HayvanIrki" class="form-label"></label>
+                    <input asp-for="HayvanIrki" class="form-control" />
+                    <span asp-validation-for="HayvanIrki" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col mb-3">
+                    <label asp-for="DogumTarihi" class="form-label"></label>
+                    <input asp-for="DogumTarihi" class="form-control" />
+                    <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+                </div>
+                <div class="col mb-3">
+                    <label asp-for="Kilo" class="form-label"></label>
+                    <input asp-for="Kilo" class="form-control" placeholder="Örn. 4,5" />
+                    <span asp-validation-for="Kilo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/ondalik-dogrulama.js"></script>
+}

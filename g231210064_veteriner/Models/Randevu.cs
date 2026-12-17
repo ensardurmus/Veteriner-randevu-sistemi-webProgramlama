@@ -7,17 +7,21 @@ namespace g231210064_veteriner.Models
         [Key]
         public int RandevuId { get; set; }
 
+        [Display(Name = "Hayvan")]
         public int EvcilHayvanId { get; set; }
         public EvcilHayvan? EvcilHayvan { get; set; }
 
+        [Display(Name = "Hizmet")]
         public int HizmetId { get; set; }
         public Hizmet? Hizmet { get; set; }
 
+        [Display(Name = "Veteriner")]
         public int VeterinerId { get; set; }
         public Veteriner? Veteriner { get; set; }
 
         [Required(ErrorMessage = "Bu alan boş bırakılamaz!")]
-        [DataType(DataType.Time)]
+        [DataType(DataType.Date)]
+        [Display(Name = "Tarih")]
         public DateOnly Tarih {  get; set; }
 
         [Required(ErrorMessage = "Bu alan boş bırakılamaz!")]
@@ -28,8 +32,10 @@ namespace g231210064_veteriner.Models
         [Display(Name = "Süre(dk)")]
         public int SureDakika { get; set; }
 
-        public float Ucret {  get; set; }
+        [Display(Name = "Ücret")]
+        public decimal Ucret {  get; set; }
 
+        [Display(Name = "Durum")]
         public RandevuDurumu Durum { get; set; } = RandevuDurumu.Bekliyor;
 
         [StringLength(2000)]

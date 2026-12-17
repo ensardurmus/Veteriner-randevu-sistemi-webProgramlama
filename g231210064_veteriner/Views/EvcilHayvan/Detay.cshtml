@@ -1,0 +1,80 @@
+﻿@model g231210064_veteriner.Models.EvcilHayvan
+@{
+    ViewData["Title"] = Model.HayvanAdi;
+    var bugun = DateOnly.FromDateTime(DateTime.Today);
+}
+
+<h1>@Model.HayvanAdi</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Tür / Irk</dt>
+    <dd class="col-sm-9">@Model.HayvanTuru - @Model.HayvanIrki</dd>
+    <dt class="col-sm-3">Doğum Tarihi</dt>
+    <dd class="col-sm-9">@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd>
+    <dt class="col-sm-3">Kilo</dt>
+    <dd class="col-sm-9">@Model.Kilo.ToString("0.##") kg</dd>
+</dl>
+
+<a asp-action="Duzenle" asp-route-id="@Model.HayvanId" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Hayvanlarım</a>
+
+<hr />
+
+<div class="d-flex justify-content-between align-items-center">
+    <h3>Aşı Kayıtları</h3>
+    <a asp-controller="AsiKaydi" asp-action="YeniAsi" asp-route-hayvanId="@Model.HayvanId" class="btn btn-success">Aşı Ekle</a>
+</div>
+
+@if (!Model.AsiKayitlari.Any())
+{
+    <div class="alert alert-info mt-3">Henüz aşı kaydı yok.</div>
+}
+else
+{
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Aşı</th>
+                <th>Yapıldığı Tarih</th>
+                <th>Sonraki Doz</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model.AsiKayitlari.OrderByDescending(a => a.YapildigiTarih))
+            {
+                <tr>
+                    <td>@a.AsiAdi</td>
+                    <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        @if (a.SonrakiDozTarihi.HasValue)
+                        {
+                            @a.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy")
+                            if (a.SonrakiDozTarihi.Value < bugun)
+                            {
+                                <span class="badge bg-danger ms-1">Gecikti</span>
+                            }
+                            else if (a.SonrakiDozTarihi.Value <= bugun.AddDays(30))
+                            {
+                                <span class="badge bg-warning text-dark ms-1">Yaklaşıyor</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-controller="AsiKaydi" asp-action="Duzenle" asp-route-id="@a.AsiKaydiId" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-controller="AsiKaydi" asp-action="Sil" asp-route-id="@a.AsiKaydiId" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

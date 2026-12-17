@@ -7,15 +7,21 @@ namespace g231210064_veteriner.Models
         [Key]
         public int VeterinerId { get; set; }
 
+        [Display(Name = "Kullanıcı Hesabı")]
+        public string? UserId {get; set; }
+        public ApplicationUser? User { get; set; }
+
         [Required(ErrorMessage = "Veteriner adını girmek zorunludur!")]
-        [StringLength(100)]//maskimum 100 karakter koydum ama kullanıcıya bildirim göndermiyorum nasılsa geçmez diye
+        [StringLength(100, ErrorMessage = "Veteriner adı en fazla 100 karakter olmalıdır.")]
+        [Display(Name = "Veteriner Adı")]
         public string VeterinerAdi { get; set; }
 
         [Required(ErrorMessage = "Uzmanlık alanı kısmı boş bırakılamaz!")]
         [StringLength(250,MinimumLength = 2, ErrorMessage = "En az 2 karakterli olmak zorundadır.")]
         public string UzmanlikAlani { get; set; }
 
-        [Required(ErrorMessage = "Bu alan boş bırakılamaz")]
+        [Range(1, int.MaxValue, ErrorMessage = "Lütfen bir klinik seçiniz.")]//required yeterli olmayacağından bunu kullandık
+        [Display(Name = "Klinik")]
         public int KlinikId { get; set; } //Klinik classındaki KlinikId bu sefer farklı rolde veteriner hangi kliniğe bağlı onu gösterir
 
         
@@ -25,5 +31,7 @@ namespace g231210064_veteriner.Models
 
         public ICollection<VeterinerHizmet> VeterinerHizmetleri { get; set; } = new List<VeterinerHizmet>();
         //birden çok a ilişki için yazıldı 
+
+        public ICollection<Musaitlik> Musaitlikler { get; set; } = new List<Musaitlik>();
     }
 }

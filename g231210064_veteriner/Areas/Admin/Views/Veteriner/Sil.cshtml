@@ -1,0 +1,24 @@
+﻿@model g231210064_veteriner.Models.Veteriner
+@{
+    ViewData["Title"] = "Veteriner Sil";
+}
+
+<h1>Veteriner Sil</h1>
+<div class="alert alert-warning">
+    Bu veteriner ve giriş hesabı silinecek. Emin misiniz?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Ad Soyad</dt>
+    <dd class="col-sm-9">@Model.VeterinerAdi</dd>
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.KlinikAdi</dd>
+    <dt class="col-sm-3">E-posta</dt>
+    <dd class="col-sm-9">@Model.User?.Email</dd>
+</dl>
+
+<form asp-action="Sil" method="post">
+    <input type="hidden" asp-for="VeterinerId" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

@@ -7,16 +7,21 @@ namespace g231210064_veteriner.Models
         [Key]
         public int MusaitlikId { get; set; }
 
-        [Required(ErrorMessage = "Bu alan boş bırakılamaz.")]
-        [Display(Name = "Gün")]
-        public DayOfWeek MusaitGun { get; set; }
+        [Range(1, int.MaxValue, ErrorMessage = "Lütfen bir veteriner seçiniz.")]
+        [Display(Name = "Veteriner")]
+        public int VeterinerId { get; set; }
+        public Veteriner? Veteriner { get; set; }
 
-        [Required(ErrorMessage = "Bu alan boş bırakılamaz.")]
+        [Required(ErrorMessage = "Gün zorunludur.")]
+        [Display(Name = "Gün")]
+        public DayOfWeek Gun { get; set; }
+
+        [Required(ErrorMessage = "Başlangıç saati zorunludur.")]
         [DataType(DataType.Time)]
         [Display(Name = "Başlangıç Saati")]
         public TimeOnly BaslangicSaati { get; set; }
 
-        [Required(ErrorMessage = "Bu alan boş bırakılamaz.")]
+        [Required(ErrorMessage = "Bitiş saati zorunludur.")]
         [DataType(DataType.Time)]
         [Display(Name = "Bitiş Saati")]
         public TimeOnly BitisSaati { get; set; }

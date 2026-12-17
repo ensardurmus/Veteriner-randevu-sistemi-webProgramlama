@@ -1,0 +1,50 @@
+﻿@model g231210064_veteriner.Models.Randevu
+@using g231210064_veteriner.Models
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h1>Randevu Detayı</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9"><span class="badge @Model.Durum.RozetSinifi()">@Model.Durum.Yazi()</span></dd>
+    <dt class="col-sm-3">Tarih ve Saat</dt>
+    <dd class="col-sm-9">@Model.Tarih.ToString("dd.MM.yyyy") @Model.BaslangicSaati.ToString("HH:mm") (@Model.SureDakika dk)</dd>
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.Hizmet?.HizmetAdi - @Model.Ucret.ToString("N2") ₺</dd>
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.VeterinerAdi</dd>
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan?.HayvanAdi (@Model.EvcilHayvan?.HayvanTuru)</dd>
+    <dt class="col-sm-3">Sahibi</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan?.Sahip?.AdSoyad (@Model.EvcilHayvan?.Sahip?.Email)</dd>
+    @if (!string.IsNullOrEmpty(Model.MuayeneNotu))
+    {
+        <dt class="col-sm-3">Muayene Notu</dt>
+        <dd class="col-sm-9">@Model.MuayeneNotu</dd>
+    }
+</dl>
+
+@if (Model.Durum == RandevuDurumu.Bekliyor)
+{
+    <div class="d-flex gap-2 mb-3">
+        <form asp-action="Onayla" asp-route-id="@Model.RandevuId" method="post">
+            <button type="submit" class="btn btn-success">Onayla</button>
+        </form>
+        <form asp-action="Reddet" asp-route-id="@Model.RandevuId" method="post">
+            <button type="submit" class="btn btn-danger">Reddet</button>
+        </form>
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

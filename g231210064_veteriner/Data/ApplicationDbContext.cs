@@ -13,9 +13,9 @@ namespace g231210064_veteriner.Data
 
         public DbSet<Klinik> Klinikler { get; set; } //veritabanında Klinikler başlıklı tablo oluşturuyorum 
         public DbSet<Hizmet> Hizmetler { get; set; } 
-        public DbSet<Veteriner> Veterimerler { get; set; } 
+        public DbSet<Veteriner> Veterinerler { get; set; } 
         public DbSet<VeterinerHizmet> VeterinerHizmetleri { get; set; } 
-        public DbSet<Musaitlik> Müsaitlikler { get; set; } 
+        public DbSet<Musaitlik> Musaitlikler { get; set; } 
         public DbSet<EvcilHayvan> EvcilHayvanlar { get; set; } 
         public DbSet<AsiKaydi> AsiKayitlari { get; set; } 
         public DbSet<Randevu> Randevular { get; set; }
@@ -48,8 +48,14 @@ namespace g231210064_veteriner.Data
 
             builder.Entity<Randevu>()
                 .HasOne(r => r.Veteriner).WithMany()
-                .HasForeignKey(r => r.HizmetId)
+                .HasForeignKey(r => r.VeterinerId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            //aşı kaydını giren veteriner silinemesin kaydın kime ait olduğu korunsun 
+            builder.Entity<AsiKaydi>()
+            .HasOne(a => a.Veteriner).WithMany()
+            .HasForeignKey(a => a.VeterinerId)
+            .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

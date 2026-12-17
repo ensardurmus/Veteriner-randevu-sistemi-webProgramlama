@@ -1,0 +1,60 @@
+﻿@model IEnumerable<g231210064_veteriner.Models.Randevu>
+@{
+    ViewData["Title"] = "Randevularım";
+}
+
+<h1>Randevularım</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p><a asp-action="Al" class="btn btn-success">Yeni Randevu Al</a></p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz randevunuz yok.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Saat</th>
+                <th>Hayvan</th>
+                <th>Hizmet</th>
+                <th>Veteriner</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Tarih.ToString("dd.MM.yyyy")</td>
+                    <td>@r.BaslangicSaati.ToString("HH:mm") - @r.BaslangicSaati.AddMinutes(r.SureDakika).ToString("HH:mm")</td>
+                    <td>@r.EvcilHayvan?.HayvanAdi</td>
+                    <td>@r.Hizmet?.HizmetAdi</td>
+                    <td>@r.Veteriner?.VeterinerAdi <small class="text-muted d-block">@r.Veteriner?.Klinik?.KlinikAdi</small></td>
+                    <td>@r.Ucret.ToString("N2") ₺</td>
+                    <td><span class="badge @r.Durum.RozetSinifi()">@r.Durum.Yazi()</span></td>
+                    <td>
+                        <a asp-action="Detay" asp-route-id="@r.RandevuId" class="btn btn-sm btn-info">Detay</a>
+                        @if (r.Durum == g231210064_veteriner.Models.RandevuDurumu.Bekliyor)
+                        {
+                            <a asp-action="Iptal" asp-route-id="@r.RandevuId" class="btn btn-sm btn-danger">İptal</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

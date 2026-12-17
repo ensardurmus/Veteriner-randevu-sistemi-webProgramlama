@@ -1,2 +1,57 @@
-﻿<a asp-area="Admin" asp-controller="Klinik" asp-action="Index">Klinikler</a>
-<a asp-area="Admin" asp-controller="Hizmet" asp-action="Index" class="btn btn-primary">Yönet</a>
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h2 class="mb-4">Admin Paneli</h2>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Klinikler</h5>
+                <p class="card-text">Klinikleri ekle, düzenle ve sil.</p>
+                <a asp-area="Admin" asp-controller="Klinik" asp-action="Index" class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Hizmetler</h5>
+                <p class="card-text">Kliniklerin sunduğu hizmetleri, süre ve ücretlerini yönet.</p>
+                <a asp-area="Admin" asp-controller="Hizmet" asp-action="Index" class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Veterinerler</h5>
+                <p class="card-text">Veterinerleri, hizmetlerini ve giriş hesaplarını yönet.</p>
+                <a asp-area="Admin" asp-controller="Veteriner" asp-action="Index" class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Çalışma Saatleri</h5>
+                <p class="card-text">Veterinerlerin haftalık çalışma saatlerini yönet.</p>
+                <a asp-area="Admin" asp-controller="Musaitlik" asp-action="Index" class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Randevular</h5>
+                <p class="card-text">Tüm randevuları görüntüle, onayla, reddet veya sil.</p>
+                <a asp-area="Admin" asp-controller="Randevu" asp-action="Index" class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+</div>

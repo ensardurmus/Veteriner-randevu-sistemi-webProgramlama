@@ -1,5 +1,6 @@
 using g231210064_veteriner.Data;
 using g231210064_veteriner.Models;
+using g231210064_veteriner.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,6 +13,10 @@ builder.Services.AddControllersWithViews();
 //veritabanını tanıması için buraya ekliyoruz 
 builder.Services.AddDbContext<ApplicationDbContext>(options => 
 options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<EvcilHayvanService>();
+
+builder.Services.AddScoped<RandevuService>();
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => //kullanıcı tipim ApplicationUser rol tipi IdentityRole 
 {//kayıt, giriş, parola özetleme gibi işleri Identity üstlenir 

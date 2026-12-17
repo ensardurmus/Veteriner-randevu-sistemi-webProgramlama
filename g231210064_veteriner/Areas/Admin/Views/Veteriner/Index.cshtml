@@ -1,0 +1,47 @@
+﻿@model IEnumerable<g231210064_veteriner.Models.Veteriner>
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+
+<h1>Veterinerler</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p><a asp-action="YeniVeteriner" class="btn btn-success">Yeni Veteriner Ekle</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Uzmanlık</th>
+            <th>Klinik</th>
+            <th>E-posta</th>
+            <th>Hizmetler</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.VeterinerAdi</td>
+                <td>@item.UzmanlikAlani</td>
+                <td>@item.Klinik?.KlinikAdi</td>
+                <td>@item.User?.Email</td>
+                <td>@string.Join(", ", item.VeterinerHizmetleri.Select(vh => vh.Hizmet?.HizmetAdi))</td>
+                <td>
+                    <a asp-action="Duzenle" asp-route-id="@item.VeterinerId" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Detay" asp-route-id="@item.VeterinerId" class="btn btn-sm btn-info">Detay</a>
+                    <a asp-action="Sil" asp-route-id="@item.VeterinerId" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,23 @@
+﻿@model g231210064_veteriner.Models.Veteriner
+@{
+    ViewData["Title"] = "Veteriner Detayı";
+}
+
+<h1>Veteriner Detayı</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Ad Soyad</dt>
+    <dd class="col-sm-9">@Model.VeterinerAdi</dd>
+    <dt class="col-sm-3">Uzmanlık Alanı</dt>
+    <dd class="col-sm-9">@Model.UzmanlikAlani</dd>
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.KlinikAdi</dd>
+    <dt class="col-sm-3">E-posta</dt>
+    <dd class="col-sm-9">@Model.User?.Email</dd>
+    <dt class="col-sm-3">Hizmetler</dt>
+    <dd class="col-sm-9">@string.Join(", ", Model.VeterinerHizmetleri.Select(vh => vh.Hizmet?.HizmetAdi))</dd>
+</dl>
+
+<a asp-action="Duzenle" asp-route-id="@Model.VeterinerId" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

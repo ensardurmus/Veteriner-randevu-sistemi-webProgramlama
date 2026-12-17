@@ -1,64 +1,54 @@
 @model g231210064_veteriner.Models.Klinik
-
 @{
-    ViewData["Title"] = "Duzenle";
+    ViewData["Title"] = "Klinik Düzenle";
 }
 
-<h1>Düzenleme Ekranı</h1>
-
-<h4>Klinik</h4>
+<h1>Klinik Düzenle</h1>
 <hr />
+
 <div class="row">
-    <div class="col-md-4">
-        <form asp-action="Duzenle">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="col-md-5">
+        <form asp-action="Duzenle" asp-route-id="@Model.KlinikId" method="post">
             <input type="hidden" asp-for="KlinikId" />
-            <div class="form-group">
-                <label asp-for="KlinikAdi" class="control-label"></label>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="KlinikAdi" class="form-label"></label>
                 <input asp-for="KlinikAdi" class="form-control" />
                 <span asp-validation-for="KlinikAdi" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Telefon" class="control-label"></label>
-                <input asp-for="Telefon" class="form-control" />
-                <span asp-validation-for="Telefon" class="text-danger"></span>
-            </div>
+
             <div class="mb-3">
                 <label asp-for="Adres" class="form-label"></label>
                 <textarea asp-for="Adres" class="form-control" rows="2"></textarea>
                 <span asp-validation-for="Adres" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="AcilisSaati" class="control-label"></label>
-                <input asp-for="AcilisSaati" class="form-control" />
-                <span asp-validation-for="AcilisSaati" class="text-danger"></span>
+
+            <div class="mb-3">
+                <label asp-for="Telefon" class="form-label"></label>
+                <input asp-for="Telefon" class="form-control" placeholder="05xxxxxxxxx" />
+                <span asp-validation-for="Telefon" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="KapanisSaati" class="control-label"></label>
-                <input asp-for="KapanisSaati" class="form-control" />
-                <span asp-validation-for="KapanisSaati" class="text-danger"></span>
+
+            <div class="row">
+                <div class="col mb-3">
+                    <label asp-for="AcilisSaati" class="form-label"></label>
+                    <input asp-for="AcilisSaati" class="form-control" />
+                    <span asp-validation-for="AcilisSaati" class="text-danger"></span>
+                </div>
+                <div class="col mb-3">
+                    <label asp-for="KapanisSaati" class="form-label"></label>
+                    <input asp-for="KapanisSaati" class="form-control" />
+                    <span asp-validation-for="KapanisSaati" class="text-danger"></span>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="Hizmetler" class="control-label"></label>
-                <input asp-for="Hizmetler" class="form-control" />
-                <span asp-validation-for="Hizmetler" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Veterinerler" class="control-label"></label>
-                <input asp-for="Veterinerler" class="form-control" />
-                <span asp-validation-for="Veterinerler" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
+
+            <button type="submit" class="btn btn-warning">Güncelle</button>
+            <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 }

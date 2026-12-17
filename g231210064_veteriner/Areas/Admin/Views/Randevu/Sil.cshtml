@@ -1,0 +1,16 @@
+﻿@model g231210064_veteriner.Models.Randevu
+@{
+    ViewData["Title"] = "Randevu Sil";
+}
+
+<h1>Randevu Sil</h1>
+<div class="alert alert-warning">
+    @Model.Tarih.ToString("dd.MM.yyyy") @Model.BaslangicSaati.ToString("HH:mm") tarihli,
+    <strong>@Model.EvcilHayvan?.HayvanAdi</strong> için <strong>@Model.Hizmet?.HizmetAdi</strong> randevusu
+    kalıcı olarak silinecek. Emin misiniz?
+</div>
+
+<form asp-action="Sil" asp-route-id="@Model.RandevuId" method="post">
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

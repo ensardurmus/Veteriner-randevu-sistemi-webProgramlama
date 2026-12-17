@@ -1,0 +1,24 @@
+﻿@model g231210064_veteriner.Models.Musaitlik
+@using System.Globalization
+@{
+    ViewData["Title"] = "Çalışma Saati Sil";
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<h1>Çalışma Saati Sil</h1>
+<div class="alert alert-warning">Bu çalışma saatini silmek istediğinize emin misiniz?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.VeterinerAdi</dd>
+    <dt class="col-sm-3">Gün</dt>
+    <dd class="col-sm-9">@tr.DateTimeFormat.GetDayName(Model.Gun)</dd>
+    <dt class="col-sm-3">Saat</dt>
+    <dd class="col-sm-9">@Model.BaslangicSaati.ToString("HH:mm") - @Model.BitisSaati.ToString("HH:mm")</dd>
+</dl>
+
+<form asp-action="Sil" asp-route-id="@Model.MusaitlikId" method="post">
+    <input type="hidden" asp-for="MusaitlikId" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

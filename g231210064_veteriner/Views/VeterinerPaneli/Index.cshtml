@@ -1,0 +1,67 @@
+﻿@model IEnumerable<g231210064_veteriner.Models.Randevu>
+@using g231210064_veteriner.Models
+@{
+    ViewData["Title"] = "Randevularım";
+    var seciliDurum = ViewData["Durum"] as RandevuDurumu?;
+}
+
+<h1>Randevularım</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <select name="durum" class="form-select">
+            <option value="">-- Tüm durumlar --</option>
+            @foreach (var d in Enum.GetValues<RandevuDurumu>())
+            {
+                <option value="@d" selected="@(seciliDurum == d)">@d.Yazi()</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filtrele</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Randevu bulunamadı.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Saat</th>
+                <th>Hayvan</th>
+                <th>Sahibi</th>
+                <th>Hizmet</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Tarih.ToString("dd.MM.yyyy")</td>
+                    <td>@r.BaslangicSaati.ToString("HH:mm") - @r.BaslangicSaati.AddMinutes(r.SureDakika).ToString("HH:mm")</td>
+                    <td>@r.EvcilHayvan?.HayvanAdi <small class="text-muted">(@r.EvcilHayvan?.HayvanTuru)</small></td>
+                    <td>@r.EvcilHayvan?.Sahip?.AdSoyad</td>
+                    <td>@r.Hizmet?.HizmetAdi</td>
+                    <td><span class="badge @r.Durum.RozetSinifi()">@r.Durum.Yazi()</span></td>
+                    <td><a asp-action="Detay" asp-route-id="@r.RandevuId" class="btn btn-sm btn-info">Detay</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

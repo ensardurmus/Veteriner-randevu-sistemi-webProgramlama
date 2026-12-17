@@ -1,0 +1,50 @@
+﻿@model g231210064_veteriner.Models.Musaitlik
+@{
+    ViewData["Title"] = "Çalışma Saati Düzenle";
+}
+
+<h1>Çalışma Saati Düzenle</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Duzenle" asp-route-id="@Model.MusaitlikId" method="post">
+            <input type="hidden" asp-for="MusaitlikId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="VeterinerId" class="form-label"></label>
+                <select asp-for="VeterinerId" asp-items="ViewBag.VeterinerId" class="form-select">
+                    <option value="">-- Veteriner seçin --</option>
+                </select>
+                <span asp-validation-for="VeterinerId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Gun" class="form-label"></label>
+                <select asp-for="Gun" asp-items="ViewBag.Gunler" class="form-select"></select>
+                <span asp-validation-for="Gun" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col mb-3">
+                    <label asp-for="BaslangicSaati" class="form-label"></label>
+                    <input asp-for="BaslangicSaati" class="form-control" />
+                    <span asp-validation-for="BaslangicSaati" class="text-danger"></span>
+                </div>
+                <div class="col mb-3">
+                    <label asp-for="BitisSaati" class="form-label"></label>
+                    <input asp-for="BitisSaati" class="form-control" />
+                    <span asp-validation-for="BitisSaati" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Güncelle</button>
+            <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

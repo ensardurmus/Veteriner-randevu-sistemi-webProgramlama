@@ -1,0 +1,43 @@
+﻿@model IEnumerable<g231210064_veteriner.Models.EvcilHayvan>
+@{
+    ViewData["Title"] = "Hayvanlarım";
+}
+
+<h1>Hayvanlarım</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p><a asp-action="YeniHayvan" class="btn btn-success">Yeni Hayvan Ekle</a></p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı hayvanınız yok.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var h in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@h.HayvanAdi</h5>
+                        <p class="card-text mb-1">@h.HayvanTuru - @h.HayvanIrki</p>
+                        <p class="card-text mb-1">Doğum: @h.DogumTarihi.ToString("dd.MM.yyyy")</p>
+                        <p class="card-text">Kilo: @h.Kilo.ToString("0.##") kg</p>
+                        <a asp-action="Detay" asp-route-id="@h.HayvanId" class="btn btn-sm btn-info">Detay ve Aşılar</a>
+                        <a asp-action="Duzenle" asp-route-id="@h.HayvanId" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-action="Sil" asp-route-id="@h.HayvanId" class="btn btn-sm btn-danger">Sil</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,55 @@
+﻿@model IEnumerable<g231210064_veteriner.Models.Musaitlik>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Çalışma Saatleri";
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    var seciliVeterinerId = ViewData["SeciliVeterinerId"] as int?;
+}
+
+<h1>Çalışma Saatleri</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <select name="veterinerId" asp-items="ViewBag.VeterinerId" class="form-select">
+            <option value="">-- Tüm veterinerler --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filtrele</button>
+    </div>
+    <div class="col-auto">
+        <a asp-action="YeniMusaitlik" asp-route-veterinerId="@seciliVeterinerId" class="btn btn-success">Yeni Çalışma Saati</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Veteriner</th>
+            <th>Klinik</th>
+            <th>Gün</th>
+            <th>Saat</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Veteriner?.VeterinerAdi</td>
+                <td>@item.Veteriner?.Klinik?.KlinikAdi</td>
+                <td>@tr.DateTimeFormat.GetDayName(item.Gun)</td>
+                <td>@item.BaslangicSaati.ToString("HH:mm") - @item.BitisSaati.ToString("HH:mm")</td>
+                <td>
+                    <a asp-action="Duzenle" asp-route-id="@item.MusaitlikId" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@item.MusaitlikId" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

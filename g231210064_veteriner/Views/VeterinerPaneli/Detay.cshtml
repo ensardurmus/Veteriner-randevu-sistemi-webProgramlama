@@ -1,0 +1,109 @@
+﻿@model g231210064_veteriner.Models.Randevu
+@using g231210064_veteriner.Models
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h1>Randevu Detayı</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9"><span class="badge @Model.Durum.RozetSinifi()">@Model.Durum.Yazi()</span></dd>
+
+    <dt class="col-sm-3">Tarih ve Saat</dt>
+    <dd class="col-sm-9">
+        @Model.Tarih.ToString("dd MMMM yyyy, dddd") ·
+        @Model.BaslangicSaati.ToString("HH:mm") - @Model.BaslangicSaati.AddMinutes(Model.SureDakika).ToString("HH:mm")
+    </dd>
+
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.Hizmet?.HizmetAdi (@Model.SureDakika dk, @Model.Ucret.ToString("N2") ₺)</dd>
+
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">
+        @Model.EvcilHayvan?.HayvanAdi - @Model.EvcilHayvan?.HayvanTuru, @Model.EvcilHayvan?.HayvanIrki,
+        @Model.EvcilHayvan?.Kilo.ToString("0.##") kg
+    </dd>
+
+    <dt class="col-sm-3">Sahibi</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan?.Sahip?.AdSoyad (@Model.EvcilHayvan?.Sahip?.Email)</dd>
+</dl>
+
+@* Onay / ret: sadece bekleyen randevularda *@
+@if (Model.Durum == RandevuDurumu.Bekliyor)
+{
+    <div class="d-flex gap-2 mb-4">
+        <form asp-action="Onayla" asp-route-id="@Model.RandevuId" method="post">
+            <button type="submit" class="btn btn-success">Onayla</button>
+        </form>
+        <form asp-action="Reddet" asp-route-id="@Model.RandevuId" method="post">
+            <button type="submit" class="btn btn-danger">Reddet</button>
+        </form>
+    </div>
+}
+
+@* Muayene notu: onaylanmış veya tamamlanmış randevularda *@
+@if (Model.Durum == RandevuDurumu.Onaylandi || Model.Durum == RandevuDurumu.Tamamlandi)
+{
+    <h4>Muayene Notu</h4>
+    <form asp-action="MuayeneNotu" asp-route-id="@Model.RandevuId" method="post" class="mb-4">
+        <textarea name="muayeneNotu" class="form-control mb-2" rows="4" maxlength="2000" required>@Model.MuayeneNotu</textarea>
+        <button type="submit" class="btn btn-primary">Notu Kaydet</button>
+        <div class="form-text">Not kaydedildiğinde randevu "Tamamlandı" olarak işaretlenir. Randevu saati gelmeden not girilemez.</div>
+    </form>
+}
+
+<hr />
+
+<div class="d-flex justify-content-between align-items-center">
+    <h4>@Model.EvcilHayvan?.HayvanAdi - Aşı Geçmişi</h4>
+    @if (Model.Durum != RandevuDurumu.Reddedildi)
+    {
+        <a asp-action="AsiEkle" asp-route-randevuId="@Model.RandevuId" class="btn btn-success btn-sm">Aşı Kaydı Ekle</a>
+    }
+</div>
+
+@if (Model.EvcilHayvan == null || !Model.EvcilHayvan.AsiKayitlari.Any())
+{
+    <div class="alert alert-info mt-2">Aşı kaydı yok.</div>
+}
+else
+{
+    <table class="table table-sm mt-2">
+        <thead>
+            <tr><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th>Kaydeden</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model.EvcilHayvan.AsiKayitlari.OrderByDescending(a => a.YapildigiTarih))
+            {
+                <tr>
+                    <td>@a.AsiAdi</td>
+                    <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                    <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                    <td>
+                        @if (a.VeterinerId != null)
+                        {
+                            <span class="badge bg-success">Veteriner</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-secondary">Sahip beyanı</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Randevularım</a>

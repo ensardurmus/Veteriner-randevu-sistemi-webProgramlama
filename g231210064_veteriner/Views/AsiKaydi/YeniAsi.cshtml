@@ -1,0 +1,42 @@
+﻿@model g231210064_veteriner.Models.AsiKaydi
+@{
+    ViewData["Title"] = "Aşı Ekle";
+}
+
+<h1>Aşı Ekle</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="YeniAsi" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="EvcilHayvanId" />
+
+            <div class="mb-3">
+                <label asp-for="AsiAdi" class="form-label"></label>
+                <input asp-for="AsiAdi" class="form-control" placeholder="Karma, Kuduz..." />
+                <span asp-validation-for="AsiAdi" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="YapildigiTarih" class="form-label"></label>
+                <input asp-for="YapildigiTarih" class="form-control" />
+                <span asp-validation-for="YapildigiTarih" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SonrakiDozTarihi" class="form-label"></label>
+                <input asp-for="SonrakiDozTarihi" class="form-control" />
+                <span asp-validation-for="SonrakiDozTarihi" class="text-danger"></span>
+                <div class="form-text">Tek dozluk aşılarda boş bırakabilirsiniz.</div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Kaydet</button>
+            <a asp-controller="EvcilHayvan" asp-action="Detay" asp-route-id="@Model.EvcilHayvanId" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

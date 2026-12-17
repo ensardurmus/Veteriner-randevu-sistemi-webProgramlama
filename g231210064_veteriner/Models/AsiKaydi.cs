@@ -2,7 +2,7 @@
 
 namespace g231210064_veteriner.Models
 {
-    public class AsiKaydi
+    public class AsiKaydi : IValidatableObject
     {
         [Key]
         public int AsiKaydiId { get; set; }
@@ -23,5 +23,25 @@ namespace g231210064_veteriner.Models
         [DataType(DataType.Date)]
         [Display(Name = "Sonraki Doz Tarihi")]
         public DateOnly? SonrakiDozTarihi { get; set; }
+
+        // Kaydı giren veteriner. Boşsa kaydı hayvan sahibi girmiştir.
+        [Display(Name = "Kaydeden Veteriner")]
+        public int? VeterinerId { get; set; }
+        public Veteriner? Veteriner { get; set; }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            var bugun = DateOnly.FromDateTime(DateTime.Today);
+
+            if (YapildigiTarih > bugun)
+                yield return new ValidationResult(
+                    "Yapıldığı tarih bugünden sonra olamaz.",
+                    new[] { nameof(YapildigiTarih) });
+
+            if (SonrakiDozTarihi.HasValue && SonrakiDozTarihi.Value <= YapildigiTarih)
+                yield return new ValidationResult(
+                    "Sonraki doz tarihi, yapıldığı tarihten sonra olmalıdır.",
+                    new[] { nameof(SonrakiDozTarihi) });
+        }
     }
 }
