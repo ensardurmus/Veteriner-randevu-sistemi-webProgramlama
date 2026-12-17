@@ -197,6 +197,13 @@ namespace g231210064_veteriner.Services
                 randevu.RandevuId);
         }
 
+        public Task<Hizmet?> HizmetGetirAsync(int hizmetId)
+        {
+            return _context.Hizmetler.Include(h => h.Klinik).FirstOrDefaultAsync(h => h.HizmetId == hizmetId);
+        }
+
+
+
         //üye işlemleri
 
         // Randevu formundaki hizmet listesi

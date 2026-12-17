@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using g231210064_veteriner.Data;
 using g231210064_veteriner.Models;
+using g231210064_veteriner.DTOs;
 
 namespace g231210064_veteriner.Services
 {
@@ -134,6 +135,56 @@ namespace g231210064_veteriner.Services
             _context.AsiKayitlari.Add(asi);
             await _context.SaveChangesAsync();
             return new IslemSonucu(true, "Aşı kaydı eklendi.");
+        }
+
+        //aşı takvimi api ve mcp aşı takvimi
+
+        public async Task<AsiTakvimiDto?> AsiTakvimiGetirAsync(int hayvanId, string sahipId)
+        {
+            var hayvan = await _context.EvcilHayvanlar
+                .Include(h => h.AsiKayitlari).ThenInclude(a => a.Veteriner)
+                .FirstOrDefaultAsync(h => h.HayvanId == hayvanId && h.SahipId == sahipId);
+
+            return hayvan == null ? null : AsiTakvimiOlustur(hayvan);
+        }
+
+        // Hayvan adıyla arama: "Pamuk'un bir sonraki aşısı ne zaman?" sorusu için
+        public async Task<AsiTakvimiDto?> AsiTakvimiGetirAsync(string hayvanAdi, string sahipId)
+        {
+            string arananAd = hayvanAdi.Trim().ToLower();
+
+            var hayvan = await _context.EvcilHayvanlar
+                .Include(h => h.AsiKayitlari).ThenInclude(a => a.Veteriner)
+                .FirstOrDefaultAsync(h => h.SahipId == sahipId && h.HayvanAdi.ToLower() == arananAd);
+
+            return hayvan == null ? null : AsiTakvimiOlustur(hayvan);
+        }
+
+        private static AsiTakvimiDto AsiTakvimiOlustur(EvcilHayvan hayvan)
+        {
+            var bugun = DateOnly.FromDateTime(DateTime.Today);
+
+            var gecmis = hayvan.AsiKayitlari
+                .OrderByDescending(a => a.YapildigiTarih)
+                .Select(a => new AsiDto(
+                    a.AsiKaydiId, a.AsiAdi, a.YapildigiTarih, a.SonrakiDozTarihi,
+                    a.Veteriner?.VeterinerAdi ?? "Sahip beyanı"))
+                .ToList();
+
+            // Her aşı türü için en son yapılan kaydın sonraki doz tarihi
+            var yaklasan = hayvan.AsiKayitlari
+                .GroupBy(a => a.AsiAdi.Trim().ToLower())
+                .Select(g => g.OrderByDescending(a => a.YapildigiTarih).First())
+                .Where(a => a.SonrakiDozTarihi != null)
+                .Select(a => new YaklasanAsiDto(
+                    a.AsiAdi,
+                    a.SonrakiDozTarihi!.Value,
+                    a.SonrakiDozTarihi.Value.DayNumber - bugun.DayNumber,
+                    a.SonrakiDozTarihi.Value < bugun))
+                .OrderBy(y => y.Tarih)
+                .ToList();
+
+            return new AsiTakvimiDto(hayvan.HayvanId, hayvan.HayvanAdi, gecmis, yaklasan);
         }
 
     }
