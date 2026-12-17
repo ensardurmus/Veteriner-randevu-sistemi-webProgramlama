@@ -11,7 +11,7 @@
     <div class="alert alert-success">@TempData["Mesaj"]</div>
 }
 
-<dl class="row">
+<dl class="row detay-kart">
     <dt class="col-sm-3">Tür / Irk</dt>
     <dd class="col-sm-9">@Model.HayvanTuru - @Model.HayvanIrki</dd>
     <dt class="col-sm-3">Doğum Tarihi</dt>
@@ -42,6 +42,7 @@ else
                 <th>Aşı</th>
                 <th>Yapıldığı Tarih</th>
                 <th>Sonraki Doz</th>
+                <th>Kaydeden</th>
                 <th></th>
             </tr>
         </thead>
@@ -70,8 +71,23 @@ else
                         }
                     </td>
                     <td>
-                        <a asp-controller="AsiKaydi" asp-action="Duzenle" asp-route-id="@a.AsiKaydiId" class="btn btn-sm btn-warning">Düzenle</a>
-                        <a asp-controller="AsiKaydi" asp-action="Sil" asp-route-id="@a.AsiKaydiId" class="btn btn-sm btn-danger">Sil</a>
+                        @* kaydı kimin girdiğini rozetle gösteriyoruz *@
+                        @if (a.VeterinerId != null)
+                        {
+                            <span class="badge bg-success">Veteriner</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Sahip beyanı</span>
+                        }
+                    </td>
+                    <td>
+                        @* veterinerin girdiği kayıtta düzenle ve sil düğmelerini göstermiyoruz *@
+                        @if (a.VeterinerId == null)
+                        {
+                            <a asp-controller="AsiKaydi" asp-action="Duzenle" asp-route-id="@a.AsiKaydiId" class="btn btn-sm btn-warning">Düzenle</a>
+                            <a asp-controller="AsiKaydi" asp-action="Sil" asp-route-id="@a.AsiKaydiId" class="btn btn-sm btn-danger">Sil</a>
+                        }
                     </td>
                 </tr>
             }

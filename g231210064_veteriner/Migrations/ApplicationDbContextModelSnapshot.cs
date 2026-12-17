@@ -183,6 +183,9 @@ namespace g231210064_veteriner.Migrations
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("McpAnahtarHash")
+                        .HasColumnType("text");
+
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
@@ -257,7 +260,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasIndex("VeterinerId");
 
-                    b.ToTable("AsiKayitlari", (string)null);
+                    b.ToTable("AsiKayitlari");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.EvcilHayvan", b =>
@@ -299,7 +302,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasIndex("SahipId");
 
-                    b.ToTable("EvcilHayvanlar", (string)null);
+                    b.ToTable("EvcilHayvanlar");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.Hizmet", b =>
@@ -329,7 +332,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasIndex("KlinikId");
 
-                    b.ToTable("Hizmetler", (string)null);
+                    b.ToTable("Hizmetler");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.Klinik", b =>
@@ -362,7 +365,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasKey("KlinikId");
 
-                    b.ToTable("Klinikler", (string)null);
+                    b.ToTable("Klinikler");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.Musaitlik", b =>
@@ -389,7 +392,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasIndex("VeterinerId");
 
-                    b.ToTable("Musaitlikler", (string)null);
+                    b.ToTable("Musaitlikler");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.Randevu", b =>
@@ -440,7 +443,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasIndex("VeterinerId");
 
-                    b.ToTable("Randevular", (string)null);
+                    b.ToTable("Randevular");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.Veteriner", b =>
@@ -473,7 +476,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Veterinerler", (string)null);
+                    b.ToTable("Veterinerler");
                 });
 
             modelBuilder.Entity("g231210064_veteriner.Models.VeterinerHizmet", b =>
@@ -496,7 +499,7 @@ namespace g231210064_veteriner.Migrations
 
                     b.HasIndex("VeterinerId");
 
-                    b.ToTable("VeterinerHizmetleri", (string)null);
+                    b.ToTable("VeterinerHizmetleri");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

@@ -15,5 +15,8 @@ namespace g231210064_veteriner.Models
         [Required(ErrorMessage = "İletişim numarası bırakılmalıdır!")]
         [RegularExpression(@"^05\d{9}$", ErrorMessage = "Telefon numarası 05XXXXXXXX şeklinde olmalıdır!")]
         public string TelefonNo { get; set; }
+
+        
+        public string? McpAnahtarHash { get; set; }
     }
 }

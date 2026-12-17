@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "MCP Anahtarı";
+    var anahtarVar = (bool)(ViewData["AnahtarVar"] ?? false);
+    var yeniAnahtar = TempData["YeniAnahtar"] as string;
+}
+
+<h1>Yapay Zekâ Asistanı Bağlantısı (MCP)</h1>
+<p class="text-muted">
+    Bu anahtarla Claude Desktop, VS Code veya MCP Inspector gibi bir asistanı hesabınıza bağlayabilirsiniz.
+    Asistan sadece sizin hayvanlarınızı ve randevularınızı görebilir.
+</p>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+@if (yeniAnahtar != null)
+{
+    <div class="alert alert-warning">
+        <strong>Anahtarınız aşağıda. Bu anahtar bir daha gösterilmeyecek, güvenli bir yere kaydedin.</strong>
+        <pre class="mt-2 mb-0 user-select-all">@yeniAnahtar</pre>
+    </div>
+}
+
+<dl class="row detay-kart">
+    <dt class="col-sm-3">MCP adresi</dt>
+    <dd class="col-sm-9"><code>@ViewData["McpAdresi"]</code></dd>
+    <dt class="col-sm-3">Yetkilendirme başlığı</dt>
+    <dd class="col-sm-9"><code>Authorization: Bearer &lt;anahtarınız&gt;</code></dd>
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">
+        @if (anahtarVar)
+        {
+            <span class="badge bg-success">Aktif anahtar var</span>
+        }
+        else
+        {
+
+            <span class="badge bg-secondary">Anahtar yok</span>
+        }
+    </dd>
+</dl>
+
+<div class="d-flex gap-2">
+    <form asp-action="Olustur" method="post">
+        <button type="submit" class="btn btn-primary">@(anahtarVar ? "Yeni anahtar oluştur (eskisi geçersiz olur)" : "Anahtar oluştur")</button>
+    </form>
+    @if (anahtarVar)
+    {
+        <form asp-action="Iptal" method="post">
+            <button type="submit" class="btn btn-outline-danger">Anahtarı iptal et</button>
+        </form>
+    }
+</div>

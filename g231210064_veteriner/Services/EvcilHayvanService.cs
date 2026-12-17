@@ -187,5 +187,13 @@ namespace g231210064_veteriner.Services
             return new AsiTakvimiDto(hayvan.HayvanId, hayvan.HayvanAdi, gecmis, yaklasan);
         }
 
+
+        public Task<EvcilHayvan?> HayvanAdiylaGetirAsync(string hayvanAdi, string sahipId)
+        {
+            string arananAd = hayvanAdi.Trim().ToLower();
+            return _context.EvcilHayvanlar
+                .FirstOrDefaultAsync(h => h.SahipId == sahipId && h.HayvanAdi.ToLower() == arananAd);
+        }
+
     }
 }

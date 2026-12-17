@@ -1,14 +1,30 @@
-using g231210064_veteriner.Models;
-using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using g231210064_veteriner.Data;
+using g231210064_veteriner.Models;
 
 namespace g231210064_veteriner.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(ApplicationDbContext context)
         {
-            return View();
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            //ana sayfada klinikleri hizmetleri ve veteriner sayılarıyla birlikte gösteriyoruz
+            var klinikler = await _context.Klinikler
+                .Include(k => k.Hizmetler)
+                .Include(k => k.Veterinerler)
+                .OrderBy(k => k.KlinikAdi)
+                .ToListAsync();
+
+            return View(klinikler);
         }
 
         public IActionResult Privacy()

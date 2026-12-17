@@ -1,8 +1,160 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<g231210064_veteriner.Models.Klinik>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var girisYapti = User.Identity?.IsAuthenticated == true;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@* üst tanıtım alanı *@
+<section class="hero rounded-4 p-5 mb-5 text-white">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold mb-3">Can dostlarınız için kolay randevu ve sağlık takibi</h1>
+            <p class="lead mb-4">
+                Uzman veteriner hekimlerden online randevu alın, evcil hayvanlarınızın aşı takvimini tek yerden takip edin.
+            </p>
+
+            @* giriş yapan kişinin rolüne göre farklı düğmeler gösteriyoruz *@
+            <div class="d-flex flex-wrap gap-2">
+                @if (!girisYapti)
+                {
+                    <a asp-controller="Account" asp-action="Kaydol" class="btn btn-light btn-lg fw-semibold">
+                        <i class="bi bi-person-plus"></i> Hemen Kayıt Ol
+                    </a>
+                    <a asp-controller="Account" asp-action="Giris" class="btn btn-outline-light btn-lg">Giriş Yap</a>
+                }
+                else if (User.IsInRole("Uye"))
+                {
+                    <a asp-controller="Randevu" asp-action="Al" class="btn btn-light btn-lg fw-semibold">
+                        <i class="bi bi-calendar-plus"></i> Randevu Al
+                    </a>
+                    <a asp-controller="EvcilHayvan" asp-action="Index" class="btn btn-outline-light btn-lg">Hayvanlarım</a>
+                }
+                else if (User.IsInRole("Veteriner"))
+                {
+                    <a asp-controller="VeterinerPaneli" asp-action="Index" class="btn btn-light btn-lg fw-semibold">
+                        <i class="bi bi-clipboard2-pulse"></i> Randevularım
+                    </a>
+                }
+                else if (User.IsInRole("Admin"))
+                {
+                    <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-light btn-lg fw-semibold">
+                        <i class="bi bi-speedometer2"></i> Admin Paneli
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-5 text-center d-none d-lg-block">
+            <i class="bi bi-heart-pulse hero-ikon"></i>
+        </div>
+    </div>
+</section>
+
+@* özellikler *@
+<section class="mb-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-6 col-lg-3">
+            <div class="ozellik-kart h-100 p-4 rounded-4">
+                <i class="bi bi-calendar-check ozellik-ikon"></i>
+                <h5 class="mt-3">Online Randevu</h5>
+                <p class="text-muted mb-0">Hekimin boş saatlerini görün, size uygun saati seçin.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="ozellik-kart h-100 p-4 rounded-4">
+                <i class="bi bi-shield-plus ozellik-ikon"></i>
+                <h5 class="mt-3">Aşı Takibi</h5>
+                <p class="text-muted mb-0">Geçmiş aşılar ve yaklaşan dozlar her zaman elinizin altında.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="ozellik-kart h-100 p-4 rounded-4">
+                <i class="bi bi-person-badge ozellik-ikon"></i>
+                <h5 class="mt-3">Uzman Hekimler</h5>
+                <p class="text-muted mb-0">Küçük hayvandan egzotik türlere kadar farklı uzmanlık alanları.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="ozellik-kart h-100 p-4 rounded-4">
+                <i class="bi bi-robot ozellik-ikon"></i>
+                <h5 class="mt-3">Yapay Zekâ Asistanı</h5>
+                <p class="text-muted mb-0">Asistanınıza "Pamuk'un sıradaki aşısı ne zaman?" diye sorun, cevap buradan gelsin.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* nasıl çalışır *@
+<section class="mb-5">
+    <h2 class="text-center mb-4">Nasıl Çalışır?</h2>
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="adim-numara mx-auto mb-3">1</div>
+            <h5>Hayvanınızı kaydedin</h5>
+            <p class="text-muted">Tür, ırk, doğum tarihi ve kilo bilgilerini girin.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="adim-numara mx-auto mb-3">2</div>
+            <h5>Hizmet ve saati seçin</h5>
+            <p class="text-muted">Sistem çakışmayan uygun saatleri sizin için listeler.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="adim-numara mx-auto mb-3">3</div>
+            <h5>Onayı bekleyin</h5>
+            <p class="text-muted">Hekiminiz randevunuzu onaylar, muayene notunu sisteme girer.</p>
+        </div>
+    </div>
+</section>
+
+@* klinikler ve hizmetleri, veritabanından geliyor *@
+<section class="mb-5">
+    <h2 class="text-center mb-4">Kliniklerimiz</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">Henüz tanımlı klinik yok.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var klinik in Model)
+            {
+                <div class="col-lg-6">
+                    <div class="card klinik-kart h-100 border-0 shadow-sm rounded-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h4 class="card-title mb-0">@klinik.KlinikAdi</h4>
+                                <span class="badge bg-success-subtle text-success-emphasis">
+                                    @klinik.Veterinerler.Count hekim
+                                </span>
+                            </div>
+
+                            <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> @klinik.Adres</p>
+                            <p class="text-muted mb-1"><i class="bi bi-telephone"></i> @klinik.Telefon</p>
+                            <p class="text-muted mb-3">
+                                <i class="bi bi-clock"></i>
+                                @klinik.AcilisSaati.ToString("HH:mm") - @klinik.KapanisSaati.ToString("HH:mm")
+                            </p>
+
+                            @if (klinik.Hizmetler.Any())
+                            {
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var hizmet in klinik.Hizmetler.OrderBy(h => h.HizmetAdi))
+                                    {
+                                        <li class="list-group-item d-flex justify-content-between px-0">
+                                            <span>@hizmet.HizmetAdi <small class="text-muted">(@hizmet.SureDakika dk)</small></span>
+                                            <span class="fw-semibold">@hizmet.Ucret.ToString("N2") ₺</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <p class="text-muted fst-italic mb-0">Bu klinik için henüz hizmet tanımlanmadı.</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>
